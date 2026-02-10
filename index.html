@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random ASCII Art</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: monospace;
+        }
+        pre {
+            white-space: pre;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <pre id="ascii-container">Loading art...</pre>
+
+    <script>
+        const files = ['art1.txt', 'art2.txt', 'art3.txt'];
+        const randomFile = files[Math.floor(Math.random() * files.length)];
+
+        fetch(randomFile)
+            .then(response => {
+                if (!response.ok) throw new Error('File not found');
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById('ascii-container').textContent = data;
+            })
+            .catch(err => {
+                document.getElementById('ascii-container').textContent = "Error loading art.";
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
